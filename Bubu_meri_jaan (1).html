@@ -1,0 +1,394 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Main apni pagal ka </title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #080d1c, #142747, #080d1c);
+            color: white;
+            overflow: hidden;
+        }
+
+        /* Background animation */
+
+        body::before {
+            content: "";
+            position: fixed;
+            width: 280px;
+            height: 280px;
+            background: #2878ff;
+            filter: blur(120px);
+            opacity: 0.35;
+            top: 10%;
+            left: 10%;
+            animation: float 6s infinite alternate;
+        }
+
+        body::after {
+            content: "";
+            position: fixed;
+            width: 250px;
+            height: 250px;
+            background: #8b42ff;
+            filter: blur(120px);
+            opacity: 0.3;
+            bottom: 5%;
+            right: 10%;
+            animation: float 7s infinite alternate-reverse;
+        }
+
+        @keyframes float {
+            from {
+                transform: translate(0, 0);
+            }
+            to {
+                transform: translate(45px, -35px);
+            }
+        }
+
+        /* Login card */
+
+        .login-card {
+            position: relative;
+            z-index: 1;
+            width: 90%;
+            max-width: 370px;
+            padding: 35px 25px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 22px;
+            background: rgba(255,255,255,0.08);
+            backdrop-filter: blur(15px);
+            box-shadow: 0 15px 50px rgba(0,0,0,0.4);
+            animation: appear 1s ease;
+            transition: transform 0.3s;
+        }
+
+        @keyframes appear {
+            from {
+                opacity: 0;
+                transform: translateY(35px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Lock icon */
+
+        .lock {
+            font-size: 55px;
+            margin-bottom: 18px;
+            display: inline-block;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-8px);
+            }
+        }
+
+        h1 {
+            font-size: 25px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #b7c6df;
+            font-size: 14px;
+            margin-bottom: 28px;
+        }
+
+        /* Password input */
+
+        .input-box {
+            position: relative;
+        }
+
+        input {
+            width: 100%;
+            padding: 15px 48px 15px 15px;
+            border: 1px solid #536785;
+            border-radius: 12px;
+            outline: none;
+            background: rgba(0,0,0,0.25);
+            color: white;
+            font-size: 15px;
+        }
+
+        input:focus {
+            border-color: #56a0ff;
+            box-shadow: 0 0 12px rgba(65,145,255,0.3);
+        }
+
+        input::placeholder {
+            color: #9aaac2;
+        }
+
+        .toggle {
+            position: absolute;
+            right: 13px;
+            top: 14px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        /* Login button */
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 18px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(90deg, #247bff, #7251ff);
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 20px rgba(50,110,255,0.4);
+        }
+
+        button:active {
+            transform: scale(0.97);
+        }
+
+        #message {
+            min-height: 20px;
+            margin-top: 15px;
+            color: #ff7777;
+            font-size: 13px;
+        }
+
+        .footer {
+            color: #8295b5;
+            font-size: 12px;
+            margin-top: 20px;
+        }
+
+        /* Wrong password animation */
+
+        .shake {
+            animation: shake 0.35s;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-8px); }
+            75% { transform: translateX(8px); }
+        }
+
+        /* Main website */
+
+        #website {
+            display: none;
+            position: relative;
+            z-index: 1;
+            width: 90%;
+            max-width: 600px;
+            padding: 35px;
+            text-align: center;
+            border-radius: 20px;
+            background: rgba(255,255,255,0.09);
+            border: 1px solid rgba(255,255,255,0.15);
+            animation: appear 0.8s ease;
+        }
+
+        #website h1 {
+            color: #73b5ff;
+        }
+
+        #website p {
+            color: #d3def0;
+            margin-top: 15px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- Password screen -->
+
+    <div class="login-card" id="login">
+
+        <div class="lock">🔐</div>
+
+        <h1>Private Access</h1>
+
+        <p class="subtitle">
+            Enter your password to continue
+        </p>
+
+        <div class="input-box">
+
+            <input
+                type="password"
+                id="password"
+                placeholder="Enter your password"
+            >
+
+            <span class="toggle" onclick="togglePassword()">
+                Show
+            </span>
+
+        </div>
+
+        <button onclick="checkPassword()">
+            Unlock Website
+        </button>
+
+        <p id="message"></p>
+
+        <p class="footer">
+            🔒 Private Area
+        </p>
+
+    </div>
+
+
+    <!-- Hidden website content -->
+
+    <div id="website">
+
+        <div style="font-size:45px;">✨</div>
+
+        <h1>Welcome! My Cute Punnu </h1>
+
+         <p>Madam ji aapke iss student ko aapki life time jarurat h so please aap isse humesha apne sath rakhe or iss chote se bache ko sambhale thik h madam jii 🫡 aapka pyara saa student bole to aapke dil ka kirayedar 👉👈🥰💕❣️🧿</p>
+       
+       
+       
+       
+        <p>
+           <b> Maine dil ka raaz kahta hu 😊🤌💐
+               <br>
+               Ke jab jab saanse leta hu 🫣
+               <br>
+               Tera hi naam leta hu 🫵
+               <br>
+               Ye tune kya kiya 🫴 
+               <br>
+               kyun tune meri itni fursat ki ??
+               <br>
+               kyun dil me itni harkat di ??
+               <br>
+               ishq me itni barkat ki 👐💕
+               <br>
+               ye tune kya kiya ??
+               <br>
+               firu ab mara mara main, chand se bichhda tara main 😩🙆💕
+               <br>
+               fir se itna kyu hara main 😩
+               <br>
+               ye tune kya kiya ??🫴
+
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               
+               </b>
+
+        </p>
+
+        <p>
+            I love you soooooo muchhhhhhhhhhh meri jaan 💌
+        </p>
+
+    </div>
+
+    <!-- JavaScript -->
+
+    <script>
+
+        function checkPassword() {
+
+            let pass = document.getElementById("password").value;
+
+            if (pass === "Pagal@") {
+
+                document.getElementById("login").style.display = "none";
+
+                document.getElementById("website").style.display = "block";
+
+            } else {
+
+                document.getElementById("message").innerText =
+                    "Incorrect password! Try again.";
+
+                let card = document.getElementById("login");
+
+                card.classList.remove("shake");
+
+                void card.offsetWidth;
+
+                card.classList.add("shake");
+
+            }
+
+        }
+
+
+        function togglePassword() {
+
+            let input = document.getElementById("password");
+
+            let toggle = document.querySelector(".toggle");
+
+            if (input.type === "password") {
+
+                input.type = "text";
+
+                toggle.innerText = "Hide";
+
+            } else {
+
+                input.type = "password";
+
+                toggle.innerText = "Show";
+
+            }
+
+        }
+
+    </script>
+
+</body>
+</html>
